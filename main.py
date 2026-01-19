@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-﻿from api_client import ApiClient, ComplexEncoder
-import json
-from pathlib import Path
-=======
 ﻿from api_client import ApiClient
 import json
 from pathlib import Path
@@ -16,45 +11,10 @@ def serialize(obj):
         return [serialize(item) for item in obj]
     else:
         return obj
->>>>>>> ff65e04 (7 meni läpi)
 
 API_KEY: str = "emkm3cjzqfujufnic1vajlqvv72z84r1"
 BASE_URL: str = "https://simulationlogger.mustachecorp.com/api"
 
-<<<<<<< HEAD
-def dump_programs(programs, cycle):
-    Path("debug").mkdir(exist_ok=True)
-
-    filename = f"debug/programs_cycle_{cycle}.json"
-    with open(filename, "w") as f:
-        json.dump(
-            programs,
-            f,
-            cls=ComplexEncoder,
-            indent=2
-        )
-
-def main():
-    client = ApiClient(BASE_URL, API_KEY)
-    programs = client.begin_attempt(4, "arin yritys")
-
-    cycle = 1
-
-    while True:
-        print(f"\n--- Cycle {cycle} ---")
-
-        for program in programs:
-            updated_agents = []
-
-            for agent in program.agents:
-                agent.budget = max(0, agent.budget - 1)
-                if agent.budget > 0:
-                    updated_agents.append(agent)
-            
-            program.agents = updated_agents
-            dump_programs(programs, cycle)
-                    
-=======
 # Save debug JSON for each iteration
 def dump_programs(programs, iteration):
     Path("debug").mkdir(exist_ok=True)
@@ -77,7 +37,6 @@ def main():
             layers = {}
             for agent in program.agents:
                 layers.setdefault(agent.layer, []).append(agent)
->>>>>>> ff65e04 (7 meni läpi)
 
             # Deduct budget sequentially per layer (RULE 10)
             for layer_num in layers:
@@ -116,17 +75,7 @@ def main():
             print("No programs with agents left. Exiting.")
             break
 
-<<<<<<< HEAD
-        if result.completed:
-            print("Valmista tuli")
-            break
-        
-        cycle += 1
-
-
-=======
         iteration += 1
->>>>>>> ff65e04 (7 meni läpi)
 
 if __name__ == "__main__":
     main()
