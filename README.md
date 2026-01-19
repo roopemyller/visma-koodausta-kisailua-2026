@@ -1,4 +1,7 @@
-﻿# Koodausta ja kisailua 2026
+# NALLERINKI TEAM
+This repository contains our team final version of the codebase for the Koodausta ja Kisailua 2026 competition held by Visma Solutions. We got to level 14.
+ 
+ # Koodausta ja kisailua 2026
 
 This repository is provided for all the teams as a starting point for the Koodausta ja kisailua 2026 competition.
 It contains a basic API client to get you started, if you don't want to build your own client from scratch (we very 
