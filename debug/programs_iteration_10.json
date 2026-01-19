@@ -1,0 +1,54 @@
+[
+  {
+    "name": "MustacheCorpSuite",
+    "color": "hsl(224, 67%, 48%)",
+    "agents": [
+      {
+        "name": "SyntaxNovaZero",
+        "budget": 8,
+        "autoPatchRate": 0,
+        "payloadStrength": 1,
+        "queryFrequency": 1,
+        "responseTime": 1,
+        "contextLimit": 0,
+        "contextRefreshRate": 0,
+        "tokenCount": 0,
+        "firewallLayering": 0,
+        "resilience": 0,
+        "layer": 1,
+        "target": 0,
+        "targetPlatform": 2,
+        "detectionScope": 100,
+        "deploymentAgility": 0,
+        "engagementProtocol": 1,
+        "trait": 0
+      }
+    ]
+  },
+  {
+    "name": "NovaDriveSync",
+    "color": "hsl(40, 100%, 50%)",
+    "agents": [
+      {
+        "name": "StreamLunarTear",
+        "budget": 8,
+        "autoPatchRate": 0,
+        "payloadStrength": 1,
+        "queryFrequency": 1,
+        "responseTime": 1,
+        "contextLimit": 0,
+        "contextRefreshRate": 0,
+        "tokenCount": 0,
+        "firewallLayering": 0,
+        "resilience": 0,
+        "layer": -1,
+        "target": 0,
+        "targetPlatform": 2,
+        "detectionScope": 100,
+        "deploymentAgility": 0,
+        "engagementProtocol": 1,
+        "trait": 0
+      }
+    ]
+  }
+]

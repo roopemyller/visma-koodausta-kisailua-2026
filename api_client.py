@@ -198,8 +198,8 @@ class ApiClient(object):
         if self.attempt_id is None or self.requested_clock_cycles is None or self.level_id is None:
             raise Exception("No attempt started. Run 'begin_attempt' first.")
 
-        if not answer:
-            raise ValueError("No answer provided.")
+        #if not answer:
+        #    raise ValueError("No answer provided.")
 
         answer_data = {
             "id": self.attempt_id,
