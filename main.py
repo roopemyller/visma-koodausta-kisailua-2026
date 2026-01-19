@@ -1,12 +1,31 @@
-﻿from api_client import ApiClient
+﻿from api_client import ApiClient, ComplexEncoder
+import json
+from pathlib import Path
 
 API_KEY: str = "emkm3cjzqfujufnic1vajlqvv72z84r1"
 BASE_URL: str = "https://simulationlogger.mustachecorp.com/api"
 
+def dump_programs(programs, cycle):
+    Path("debug").mkdir(exist_ok=True)
+
+    filename = f"debug/programs_cycle_{cycle}.json"
+    with open(filename, "w") as f:
+        json.dump(
+            programs,
+            f,
+            cls=ComplexEncoder,
+            indent=2
+        )
+
 def main():
     client = ApiClient(BASE_URL, API_KEY)
     programs = client.begin_attempt(4, "arin yritys")
+
+    cycle = 1
+
     while True:
+        print(f"\n--- Cycle {cycle} ---")
+
         for program in programs:
             updated_agents = []
 
@@ -16,6 +35,7 @@ def main():
                     updated_agents.append(agent)
             
             program.agents = updated_agents
+            dump_programs(programs, cycle)
                     
 
         result = client.post_answer(programs)
@@ -27,6 +47,8 @@ def main():
         if result.completed:
             print("Valmista tuli")
             break
+        
+        cycle += 1
 
 
 
