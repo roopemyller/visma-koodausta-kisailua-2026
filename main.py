@@ -8,8 +8,15 @@ def main():
     programs = client.begin_attempt(4, "arin yritys")
     while True:
         for program in programs:
+            updated_agents = []
+
             for agent in program.agents:
                 agent.budget = max(0, agent.budget - 1)
+                if agent.budget > 0:
+                    updated_agents.append(agent)
+            
+            program.agents = updated_agents
+                    
 
         result = client.post_answer(programs)
         print(f"Success: {result.success}, Completed: {result.completed}, Message: {result.message}")
