@@ -24,7 +24,7 @@ def dump_programs(programs, iteration):
 
 def main():
     client = ApiClient(BASE_URL, API_KEY)
-    programs = client.begin_attempt(12, "roope")  # starting budget
+    programs = client.begin_attempt(14, "roope")  # starting budget
 
     # Print only agent names and budgets
     for program in programs:
@@ -61,7 +61,7 @@ def main():
 
         # Apply attacks between programs
         if len(programs) == 2:
-            # Each program's layers attack the other program's alphabetically first agent
+            # For each layer in each program, find closest target in opposing program
             for prog_idx, target_prog_idx in [(0, 1), (1, 0)]:
                 attacking_layers = layer_info[prog_idx]
                 defending_layers = layer_info[target_prog_idx]
@@ -69,14 +69,23 @@ def main():
                 if not defending_layers:
                     continue
                 
-                # Find the alphabetically first agent across all layers in the defending program
-                all_first_agents = [data['first_agent'] for data in defending_layers.values()]
-                target_agent = sorted(all_first_agents, key=lambda a: a.name)[0]
-                
-                # Sum all payloads from all layers in the attacking program
-                total_damage = sum(data['total_payload'] for data in attacking_layers.values())
-                
-                target_agent.budget -= total_damage
+                # For each attacking layer, find the closest defending layer
+                for attack_layer, attack_data in attacking_layers.items():
+                    # Find closest defending layer
+                    min_distance = float('inf')
+                    closest_layer = None
+                    
+                    for defend_layer in defending_layers.keys():
+                        distance = abs(attack_layer - defend_layer)
+                        if distance < min_distance:
+                            min_distance = distance
+                            closest_layer = defend_layer
+                    
+                    if closest_layer is not None:
+                        # Attack the alphabetically first agent on the closest layer
+                        target_agent = defending_layers[closest_layer]['first_agent']
+                        target_agent.budget -= attack_data['total_payload']
+
 
         # Remove agents whose budget reached 0 or less
         for program in programs:
