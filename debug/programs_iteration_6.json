@@ -1,13 +1,13 @@
 [
   {
-    "name": "MustacheCorpSuite",
+    "name": "MustacheCorpEnhancer",
     "color": "hsl(224, 67%, 48%)",
     "agents": [
       {
-        "name": "SyntaxNovaZero",
-        "budget": 16,
+        "name": "SyntaxError",
+        "budget": 43,
         "autoPatchRate": 0,
-        "payloadStrength": 1,
+        "payloadStrength": 4,
         "queryFrequency": 1,
         "responseTime": 1,
         "contextLimit": 0,
@@ -15,7 +15,7 @@
         "tokenCount": 0,
         "firewallLayering": 0,
         "resilience": 0,
-        "layer": 1,
+        "layer": 2,
         "target": 0,
         "targetPlatform": 2,
         "detectionScope": 100,
@@ -30,10 +30,10 @@
     "color": "hsl(40, 100%, 50%)",
     "agents": [
       {
-        "name": "StreamLunarTear",
-        "budget": 16,
+        "name": "StreamMercurial",
+        "budget": 40,
         "autoPatchRate": 0,
-        "payloadStrength": 1,
+        "payloadStrength": 2,
         "queryFrequency": 1,
         "responseTime": 1,
         "contextLimit": 0,
@@ -41,7 +41,7 @@
         "tokenCount": 0,
         "firewallLayering": 0,
         "resilience": 0,
-        "layer": -1,
+        "layer": -2,
         "target": 0,
         "targetPlatform": 2,
         "detectionScope": 100,
